@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<body>
+
+    <!-- TP1 -->
+    <div class="section">
+        <h2>TP1 : Affichage "Hello World !"</h2>
+        <p id="tp1-message"></p>
+    </div>
+
+    <!-- TP2  -->
+    <div class="section">
+        <h2>TP2 : Calcul de la Factorielle</h2>
+        <label for="tp2-number">Entrez un nombre :</label>
+        <input type="number" id="tp2-number" min="0">
+        <button onclick="calculerFactorielle()">Calculer</button>
+        <p id="tp2-result"></p>
+    </div>
+
+    <!-- TP3  -->
+    <div class="section">
+        <h2>TP3 : Table de Multiplication</h2>
+        <label for="tp3-number">Entrez un nombre :</label>
+        <input type="number" id="tp3-number" min="0">
+        <button onclick="afficherTable()">Afficher</button>
+        <ul id="tp3-table"></ul>
+    </div>
+
+    <!-- TP4 -->
+    <div class="section">
+        <h2>TP4 : Nombre Aléatoire</h2>
+        <label for="tp4-min">Min :</label>
+        <input type="number" id="tp4-min" value="1">
+        <label for="tp4-max">Max :</label>
+        <input type="number" id="tp4-max" value="100">
+        <button onclick="genererNombre()">Générer</button>
+        <p id="tp4-randomNumber"></p>
+    </div>
+
+    <script>
+        // TP1 : Affichage "Hello World !"
+        document.getElementById("tp1-message").textContent = "Hello World !";
+
+        // TP2 : Calcul de la factorielle
+        function factorielle(n) {
+            if (n === 0 || n === 1) return 1;
+            return n * factorielle(n - 1);
+        }
+
+        function calculerFactorielle() {
+            let n = parseInt(document.getElementById("tp2-number").value);
+            if (isNaN(n) || n < 0) {
+                document.getElementById("tp2-result").textContent = "Veuillez entrer un nombre entier positif.";
+            } else {
+                document.getElementById("tp2-result").textContent = `La factorielle de ${n} est ${factorielle(n)}`;
+            }
+        }
+
+        // TP3 : Table de multiplication
+        function afficherTable() {
+            let n = parseInt(document.getElementById("tp3-number").value);
+            let table = document.getElementById("tp3-table");
+            table.innerHTML = "";
+
+            if (isNaN(n) || n < 0) {
+                table.innerHTML = "<li>Veuillez entrer un nombre entier positif.</li>";
+                return;
+            }
+
+            for (let i = 1; i <= 10; i++) {
+                let item = document.createElement("li");
+                item.textContent = `${n} x ${i} = ${n * i}`;
+                table.appendChild(item);
+            }
+        }
+
+        // TP4 : Générer un nombre aléatoire
+        function genererNombre() {
+            let min = parseInt(document.getElementById("tp4-min").value);
+            let max = parseInt(document.getElementById("tp4-max").value);
+
+            if (isNaN(min) || isNaN(max) || min >= max) {
+                document.getElementById("tp4-randomNumber").textContent = "Veuillez entrer des valeurs valides.";
+                return;
+            }
+
+            let randomNum = Math.floor(Math.random() * (max - min + 1)) + min;
+            document.getElementById("tp4-randomNumber").textContent = `Nombre aléatoire : ${randomNum}`;
+        }
+    </script>
+
+</body>
+</html>
+
+
+
